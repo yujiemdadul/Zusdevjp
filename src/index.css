@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+
+@theme {
+  --font-sans: "Poppins", "Noto Sans JP", ui-sans-serif, system-ui, sans-serif;
+  --color-jp-red: #BC002D;
+  --color-soft-pink: #FFF5F5;
+}
+
+@layer base {
+  body {
+    @apply bg-soft-pink text-gray-800 transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply bg-slate-900 text-slate-100;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply backdrop-blur-md bg-white/60 border border-white/20 shadow-xl;
+  }
+  
+  .dark .glass {
+    @apply bg-slate-800/60 border-slate-700/30;
+  }
+
+  .btn-primary {
+    @apply bg-jp-red text-white px-6 py-3 rounded-full font-semibold hover:bg-red-700 transition-all active:scale-95 shadow-lg;
+  }
+}
+
+/* Sakura Animation */
+@keyframes fall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(110vh) translateX(100px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.sakura {
+  position: fixed;
+  top: -10%;
+  background-color: #ffb7c5;
+  border-radius: 100% 0 100% 0;
+  filter: blur(1px);
+  pointer-events: none;
+  z-index: 0;
+  animation: fall linear infinite;
+}
+
+.sakura:nth-child(2n) {
+  background-color: #ffc0cb;
+}
+
+.sakura:nth-child(3n) {
+  background-color: #ffd1dc;
+}
+
+/* Hide scrollbar but keep functionality */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
